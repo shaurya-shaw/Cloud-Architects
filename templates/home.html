@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Services</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f3f4f6;
+        color: #172033;
+        font:
+          16px Arial,
+          sans-serif;
+      }
+
+      header {
+        padding: 28px 5%;
+        background: #111827;
+        color: white;
+      }
+
+      header small,
+      .muted {
+        color: #9db4d4;
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 34px;
+      }
+
+      .platform {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 14px;
+        background: #263d5a;
+      }
+
+      main {
+        max-width: none;
+        margin: auto;
+        padding: 20px 5%;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 14px;
+        background: white;
+      }
+
+      .card h3 {
+        margin: 12px 0 8px;
+      }
+
+      .card p {
+        color: #687b98;
+        line-height: 1.4;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        background: #d8f7e5;
+        color: #16834b;
+      }
+
+      .soon {
+        background: #eef0f2;
+        color: #374151;
+      }
+
+      .explore {
+        display: block;
+        margin-top: 14px;
+        padding: 11px;
+        border-radius: 8px;
+        background: #2867c7;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .logout {
+        display: block;
+        width: fit-content;
+        margin: 20px auto 0;
+        padding: 10px 20px;
+        border-radius: 6px;
+        color: #ffffff;
+        text-align: center;
+        text-decoration: none;
+        background: #db0f0f;
+        padding: 12px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 800px) {
+        .services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 500px) {
+        .services {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <small>YOUR WORKSPACE</small>
+      <h1>Welcome back{% if user.name %}, {{ user.name }}{% endif %} 👋</h1>
+      <div class="muted">
+        Explore and access your IBM Cloud services from one place.
+      </div>
+
+      <div class="platform">
+        <small>CONNECTED PLATFORM</small><br />
+        <b>IBM Services</b><br />
+        <span class="muted">
+          Your gateway to cloud-powered tools and technologies.
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <h2>Explore services</h2>
+      <section class="services">
+        <article class="card">
+          <div>〽️</div>
+          <h3>Text to Speech</h3>
+          <p>Convert written text into natural-sounding speech.</p>
+          <span class="tag">Available</span>
+          <a
+            class="explore"
+            href="https://cloud.ibm.com/catalog/services/text-to-speech"
+            >Explore →</a
+          >
+        </article>
+
+        <article class="card">
+          <div>🛡️</div>
+          <h3>App ID</h3>
+          <p>Identity management and authentication.</p>
+          <span class="tag">Available</span>
+          <a
+            class="explore"
+            href="https://cloud.ibm.com/catalog/services/app-id"
+            >Explore →</a
+          >
+        </article>
+
+        <article class="card">
+          <div>🧠</div>
+          <h3>AI Services</h3>
+          <p>Explore intelligent assistance capabilities.</p>
+          <span class="tag">Available</span>
+          <a
+            class="explore"
+            href="https://au-syd.assistant.watson.cloud.ibm.com/crn%3Av1%3Abluemix%3Apublic%3Aconversation%3Aau-syd%3Aa%2Fc26f6a73320846fca7b921fe87942811%3Ae777adfb-aabb-4fe5-abda-dd5d2968899d%3A%3A/assistants/fd2c74d1-268f-414f-8ea3-97bae1f1782e/home"
+            >Explore →</a
+          >
+        </article>
+
+        <article class="card">
+          <div>☁️</div>
+          <h3>Cloudant</h3>
+          <p>Access your cloud environment.</p>
+          <span class="tag">Available</span>
+          <a
+            class="explore"
+            href="https://cloud.ibm.com/catalog/services/cloudant"
+            >Explore →</a
+          >
+        </article>
+      </section>
+
+      <a class="logout" href="{{ url_for('logout') }}">Log out</a>
+    </main>
+  </body>
+</html>

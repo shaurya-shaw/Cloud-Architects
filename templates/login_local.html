@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #111827;
+      font: 16px Arial, sans-serif;
+      color: #f9fafb;
+    }
+    .card {
+      width: min(90%, 360px);
+      padding: 28px;
+      background: #1f2937;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px #00000040;
+    }
+    h1 { margin: 0 0 22px; text-align: center; }
+    label { display: block; margin: 14px 0 6px; }
+    input, button {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      font: inherit;
+      background: #111827;
+      color: #f9fafb;
+    }
+    button {
+      margin-top: 20px;
+      border: 0;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .message { color: #fca5a5; font-size: 14px; }
+    .links { margin: 18px 0 0; text-align: center; font-size: 14px; }
+    a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome back</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="message">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" required>
+      <button type="submit">Log in</button>
+    </form>
+    <p class="links"><a href="{{ url_for('register') }}">Create an account</a></p>
+    <p class="links"><a href="{{ url_for('login') }}">Use IBM App ID instead</a></p>
+  </main>
+</body>
+</html>

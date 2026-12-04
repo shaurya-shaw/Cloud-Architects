@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloudant Project</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          linear-gradient(#111827aa, #111827aa),
+          url("{{ url_for('static', filename='4b69ca5f88e262bd46e7d927d8204a42.jpg') }}")
+            center / cover no-repeat fixed;
+        color: #f9fafb;
+        font:
+          16px Arial,
+          sans-serif;
+      }
+      .card {
+        width: min(90%, 500px);
+        padding: 32px;
+        background: #000000b8;
+        backdrop-filter: blur(1px);
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 16px #00000040;
+      }
+      h1 {
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #9ca3af;
+      }
+      a {
+        display: block;
+        margin: 12px 0;
+        padding: 12px;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+      }
+      a:hover {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Welcome to IBM ecosystem</h1>
+      <p>Choose how you want to continue</p>
+      <a href="{{ url_for('login') }}">Login with IBM App ID</a>
+      <a href="{{ url_for('login_local') }}">Local login</a>
+      <a href="{{ url_for('register') }}">Create an account</a>
+    </main>
+  </body>
+</html>
