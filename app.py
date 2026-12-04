@@ -7,7 +7,7 @@ import bcrypt
 
 load_dotenv()
 
-app = Flask(__name__, static_folder="public", static_url_path="/public")
+app = Flask(__name__, static_folder="public", static_url_path="")
 app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.urandom(32)
 
 @app.route('/')
